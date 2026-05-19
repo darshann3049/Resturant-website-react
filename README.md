@@ -1,5 +1,23 @@
 # Getting Started with Create React App
 
+## Full Stack Setup
+
+This version uses a Node.js/Express backend with MongoDB for menu items, carts, and orders.
+
+1. Create `backend/.env` using `backend/.env.example` as a guide.
+2. Start the backend: `npm run server`
+3. In another terminal, start React: `npm start`
+
+The React app calls the API at `http://localhost:5000/api` by default. For a hosted backend, set `REACT_APP_API_URL` before building the frontend.
+
+API endpoints:
+
+- `GET /api/menu` retrieves menu items from MongoDB.
+- `POST /api/menu`, `PUT /api/menu/:id`, and `DELETE /api/menu/:id` support menu CRUD.
+- `GET /api/cart/:sessionId`, `PUT /api/cart/:sessionId`, and `DELETE /api/cart/:sessionId` persist cart updates.
+- `POST /api/orders` saves a placed order and clears the cart.
+- `GET /api/orders`, `PATCH /api/orders/:id`, and `DELETE /api/orders/:id` support order review and updates.
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
